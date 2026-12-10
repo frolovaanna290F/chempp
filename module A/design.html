@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="module-b" content="{{TOKEN}}">
+    <title>Пульт Управления</title>
+    <link rel="stylesheet" href="design.css">
+    <script defer src="texnic.js"></script>
+</head>
+
+<body>
+    <header>
+        <button id="emergency" class="danger" data-act="estop">■ &nbsp; Аварийная остановка</button>
+        <div class="header-tools"><button id="sceneToggle" aria-pressed="false">Показать 3D</button>
+            <div id="connection">Подключение…</div>
+        </div>
+    </header>
+    <div id="station">
+        <main aria-label="Пульт оператора">
+            <section class="system" aria-label="Состояние системы">
+                <div class="status"><span class="field-name">Робот</span><i class="indicator" id="beacon"
+                        aria-hidden="true"></i><strong id="status">Ожидание данных</strong></div>
+                <div class="actions"><button data-act="connect">Подключить</button><button
+                        data-act="on">Включить</button><button data-act="manual" class="primary">Ручной
+                        режим</button><button data-act="pause">Пауза</button><button data-act="home">На
+                        старт</button><button data-act="off">Выключить</button><button data-act="reset">Сброс
+                        аварии</button></div>
+            </section>
+            <div role="status" id="notice" aria-live="polite"></div>
+            <nav aria-label="Разделы"><button data-tab="auto" aria-current="page">Автоматический режим</button><button
+                    data-tab="control">Управление</button><button data-tab="history">Логи и файлы</button></nav>
+            <div id="auto" class="view">
+                <section class="card">
+                    <h2>Очередь</h2>
+                    <div class="actions" id="addCategory">
+                        <button data-category="A">+ А</button><button data-category="B">+ Б</button>
+                        <button data-category="C">+ В</button><button data-category="R">+ Брак</button>
+                    </div>
+                    <div><textarea id="autoQueue" aria-label="Порядок подачи" rows="2" readonly
+                            placeholder="Очередь пуста"></textarea></div>
+                    <div class="actions"><button id="removeLast">Удалить последний</button><button
+                            id="clearQueue">Очистить список</button></div>
+                    <div class="auto-run"><button id="autoStart" disabled class="primary">Начать движение по
+                            точкам</button><output id="autoOperation" aria-live="polite">Ожидание данных</output></div>
+                </section>
+                <section class="card">
+                    <h2>Отгрузочная тара</h2>
+                    <table class="bins">
+                        <thead>
+                            <tr>
+                                <th>Категория</th>
+                                <th>Заполнение</th>
+                                <th>Замена тары</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bins"></tbody>
+                    </table>
+                </section>
+                <section class="card">
+                    <h2>Точки маршрута</h2>
+                    <label class="file">Подача деталей
+                        <select id="pickMode">
+                            <option value="demo">Фигуры сцены</option>
+                            <option value="common">Общая точка захвата</option>
+                        </select>
+                    </label>
+                    <label class="file" id="demoAField">Деталь категории А
+                        <select id="demoA">
+                            <option value="target_box_red">Красный куб</option>
+                            <option value="pyr_l2_c0">Верхний куб пирамиды</option>
+                        </select>
+                    </label>
+                    <label class="file">Точка <select id="teachPoint">
+                            <option value="pick_top">Верхний куб пирамиды</option>
+                        </select></label>
+                    <div class="actions"><button id="teach" disabled>Записать текущую позу</button><span
+                            id="pointStatus"></span></div>
+
+                </section>
+                <section class="card">
+                    <h2>Сессия</h2>
+                    <label class="file">Файл сессии в results <input id="autoPath" value="session.txt"
+                            spellcheck="false"></label>
+                    <div class="actions"><button id="autoSave">Сохранить сессию</button><button id="autoLoad">Загрузить
+                            сессию</button></div>
+                    <output id="sessionStatus" aria-live="polite"></output>
+                </section>
+            </div>
+            <div id="control" class="view" hidden>
+                <section class="card">
+                    <div class="cardhead">
+                        <h2>Манипулятор</h2>
+                        <div class="switch"><button data-mode="MoveL">Move L</button><button
+                                data-mode="MoveJ">Move J</button></div>
+                    </div>
+                    <div class="subhead"><span id="axis-label">Декартовы оси</span><label>Скорость <select
+                                id="speed"></select></label></div><label class="jog-style">Движение <select
+                            id="jogStyle">
+                            <option value="pulse">Импульс до 0,32 с</option>
+                            <option value="hold">Удержание</option>
+                        </select></label>
+                    <div id="axes"></div>
+                    <div class="device">
+                        <div><b>Схват</b><small id="gripState">—</small><small id="gripObject"></small></div><button
+                            id="grip" disabled>Закрыть схват</button>
+                    </div>
+                </section>
+                <section class="card">
+                    <div class="cardhead">
+                        <h2>Состояние моторов</h2>
+                    </div>
+                    <div id="pose" class="pose"></div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Ось</th>
+                                <th>Градусы</th>
+                                <th>Радианы</th>
+                                <th>Тики</th>
+                                <th title="Температура привода">Температура</th>
+                            </tr>
+                        </thead>
+                        <tbody id="joints"></tbody>
+                    </table>
+                </section>
+                <section class="card">
+                    <h2>Оборудование</h2>
+                    <div class="device">
+                        <div><b>Конвейер </b><small id="beltState">—</small></div><button id="belt"></button>
+                    </div>
+                </section>
+                <section class="card">
+                    <div class="cardhead">
+                        <h2>Линейное звено</h2>
+                    </div>
+                    <div class="subhead"><span>Уставка положения</span><strong id="rail">— мм</strong></div>
+                    <div class="trackrow"><label>Скорость <select id="railV">
+                                <option value="25">25 мм/с</option>
+                                <option value="50">50 мм/с</option>
+                                <option value="100">100 мм/с</option>
+                            </select></label><button data-rail="-1">← Удерживать</button><button
+                            data-rail="1">Удерживать →</button></div>
+
+            </div>
+            <div id="history" class="view" hidden>
+                <section class="card">
+                    <h2>Логи и сессии</h2>
+                    <div id="events" class="events"></div>
+                </section>
+                <section class="card">
+                    <h2>Файлы</h2>
+                    <label class="file">Путь к логам <input id="logPath" value="events.txt"
+                            spellcheck="false"></label>
+                    <div class="actions"><button data-save="log">Сохранить логи</button><a id="logLink"
+                            href="download/log" hidden>Скачать TXT</a></div>
+                    <label class="file">Путь к статистике <input id="statsPath" value="statistics.xlsx"
+                            spellcheck="false"></label>
+                    <div class="actions"><button data-save="stats">Сохранить статистику</button><a id="statsLink"
+                            href="download/stats" hidden>Скачать XLSX</a></div>
+                    <p id="files"></p>
+                </section>
+            </div>
+        </main>
+        <aside id="scenePanel" hidden>
+            <div class="scenehead"><strong>Симуляция MotionCore</strong><a id="sceneLink" target="_blank"
+                    rel="noopener">Открыть отдельно ↗</a></div>
+            <div id="sceneViewport"><iframe id="sceneFrame" title="Штатное 3D-окно MotionCore"></iframe></div>
+        </aside>
+    </div>
+</body>
+
+</html>

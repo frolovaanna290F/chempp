@@ -1,0 +1,4 @@
+train: images/train
+val: images/val
+test: images/test
+names: [box1, box2, box3]

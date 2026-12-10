@@ -1,0 +1,575 @@
+:root {
+    font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: #1c1835;
+    background: #f3edf3;
+    --line: #e0d4e1;
+    --teal: #006a66
+}
+
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0
+}
+
+header {
+    background: #321435;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    padding: 10px max(3vw, 14px);
+    font-weight: 650
+}
+
+.header-tools {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin-left: auto
+}
+
+#connection {
+    font-size: .85rem;
+    color: #d1b8cd
+}
+
+main {
+    max-width: 1290px;
+    margin: auto;
+    padding: 25px clamp(14px, 3vw, 44px) 48px
+}
+
+.cardhead,
+.subhead,
+.system,
+.device,
+.trackrow,
+.actions,
+.status,
+nav {
+    display: flex;
+    align-items: center;
+    gap: 10px
+}
+
+.cardhead,
+.subhead,
+.device {
+    justify-content: space-between
+}
+
+h2 {
+    font-size: 1.15rem;
+    margin: 0 0 14px
+}
+
+.cardhead h2 {
+    margin: 0
+}
+
+.cardhead {
+    margin-bottom: 15px
+}
+
+.system,
+.card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px
+}
+
+.system {
+    padding: 14px;
+    flex-wrap: wrap;
+    justify-content: space-between
+}
+
+.status {
+    min-height: 28px
+}
+
+.actions {
+    flex-wrap: wrap
+}
+
+button,
+select,
+input {
+    font: inherit
+}
+
+button,
+select,
+input {
+    border: 1px solid #ccb9ca;
+    color: #3b2145;
+    background: #fff;
+    border-radius: 7px;
+    padding: 8px 12px
+}
+
+button {
+    font-weight: 600;
+    cursor: pointer;
+    touch-action: manipulation
+}
+
+button:disabled {
+    opacity: .42;
+    cursor: default
+}
+
+button:hover:enabled {
+    border-color: var(--teal);
+    background: #f5eaf5
+}
+
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+a:focus-visible {
+    outline: 3px solid #9f26aa;
+    outline-offset: 2px
+}
+
+.primary,
+button.primary:hover:enabled {
+    background: var(--teal);
+    color: white
+}
+
+.danger,
+button.danger:hover:enabled {
+    background: #b83831;
+    border-color: #a02c27;
+    color: #fff
+}
+
+.danger {
+    padding: 12px 16px
+}
+
+nav {
+    border-bottom: 1px solid #d9c9d8;
+    gap: 18px;
+    margin: 18px 0
+}
+
+nav button {
+    border: 0;
+    border-bottom: 3px solid transparent;
+    padding: 10px 2px;
+    border-radius: 0;
+    background: transparent;
+    color: #6d516b
+}
+
+nav button[aria-current=page] {
+    color: var(--teal);
+    border-color: var(--teal)
+}
+
+.view {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px
+}
+
+.card {
+    padding: 20px;
+    min-width: 0
+}
+
+[hidden] {
+    display: none !important
+}
+
+.switch {
+    display: flex;
+    gap: 3px
+}
+
+.switch button[aria-pressed=true] {
+    background: #efd9e8;
+    border-color: var(--teal);
+    color: #540757
+}
+
+.subhead {
+    font-size: .86rem;
+    color: #6c4c6c;
+    margin-bottom: 10px
+}
+
+.axis,
+.trackrow {
+    display: grid;
+    grid-template-columns: minmax(90px, 1fr) 1fr 1fr;
+    align-items: center;
+    gap: 8px;
+    margin: 8px 0
+}
+
+.axis button,
+.trackrow button {
+    touch-action: none;
+    user-select: none
+}
+
+.axis button {
+    font-size: 1.05rem
+}
+
+.pose {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    margin: 10px 0
+}
+
+.pose div {
+    background: #f4edf5;
+    border-radius: 6px;
+    padding: 8px
+}
+
+.pose small,
+.device small {
+    display: block;
+    color: #775372
+}
+
+.pose strong,
+td,
+.subhead strong,
+.events time {
+    font-variant-numeric: tabular-nums
+}
+
+.device,
+.trackrow {
+    border-top: 1px solid var(--line);
+    padding: 10px 0
+}
+
+.device button {
+    min-width: 104px
+}
+
+.file,
+#files {
+    color: #725268;
+    font-size: .84rem
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse
+}
+
+th,
+td {
+    text-align: right;
+    padding: 6px 4px;
+    white-space: nowrap;
+    border-bottom: 1px solid #ece5ea
+}
+
+th {
+    font-size: .75rem;
+    color: #785873
+}
+
+th:first-child,
+td:first-child {
+    text-align: left
+}
+
+.file {
+    display: block;
+    margin: 18px 0 8px
+}
+
+.file input {
+    display: block;
+    width: 100%;
+    margin-top: 4px
+}
+
+a {
+    color: #640067
+}
+
+.events {
+    max-height: 440px;
+    overflow: auto
+}
+
+.event {
+    display: grid;
+    grid-template-columns: 94px 1fr;
+    gap: 8px;
+    border-bottom: 1px solid var(--line);
+    padding: 6px 0;
+    font-size: .87rem
+}
+
+.events time {
+    color: #705269
+}
+
+#notice:not(:empty) {
+    padding: 10px 13px;
+    margin-top: 8px;
+    background: #fff1d6;
+    color: #6f4100;
+    border-radius: 7px
+}
+
+.trackrow label {
+    font-size: .82rem
+}
+
+@media(max-width:820px) {
+    .view {
+        grid-template-columns: 1fr
+    }
+
+    .card {
+        padding: 15px
+    }
+}
+
+@media(max-width:520px) {
+    .actions {
+        gap: 5px
+    }
+
+    button,
+    select {
+        padding: 7px 8px
+    }
+
+    nav {
+        gap: 8px;
+        font-size: .82rem
+    }
+
+    .trackrow {
+        grid-template-columns: minmax(80px, 1fr) 1fr 1fr
+    }
+
+    .event {
+        grid-template-columns: 80px 1fr
+    }
+
+    .system {
+        align-items: flex-start;
+        flex-direction: column
+    }
+}
+
+#sceneToggle {
+    color: #f2e3eb;
+    background: #4a2348;
+    border-color: #6a4a67;
+    font-size: .82rem
+}
+
+#station.split {
+    display: grid;
+    grid-template-columns: minmax(440px, .87fr) minmax(0, 1fr)
+}
+
+.split main {
+    width: 100%;
+    padding: 18px;
+    max-width: 100%
+}
+
+.split .view {
+    grid-template-columns: 1fr
+}
+
+#scenePanel {
+    position: sticky;
+    top: 0;
+    height: calc(100vh - 56px);
+    min-height: 420px;
+    background: #1d152a
+}
+
+.scenehead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 15px;
+    background: #3e203a;
+    color: #f8f4f8
+}
+
+.scenehead a {
+    font-size: .82rem;
+    color: #c0dce1
+}
+
+#sceneViewport {
+    height: calc(100% - 42px);
+    overflow: hidden
+}
+
+#sceneFrame {
+    display: block;
+    border: none;
+    transform-origin: 0 0
+}
+
+@media(max-width:900px) {
+    #station.split {
+        display: flex;
+        flex-direction: column-reverse
+    }
+
+    #scenePanel {
+        position: relative;
+        min-height: 0;
+        height: 55vh
+    }
+
+    .split main {
+        padding: 14px
+    }
+}
+
+.jog-style {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: .86rem;
+    color: #694c6c;
+    margin-bottom: 8px
+}
+
+nav {
+    flex-wrap: wrap;
+    row-gap: 0
+}
+
+#auto textarea {
+    width: 100%;
+    margin-top: 4px;
+    padding: 8px 12px;
+    border: 1px solid #c8b9cc;
+    border-radius: 7px;
+    font: inherit;
+    color: #3d2145;
+    resize: vertical
+}
+
+#auto .file select {
+    display: block;
+    max-width: 100%;
+    margin-top: 4px
+}
+
+.auto-run {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line)
+}
+
+#auto output,
+#pointStatus {
+    font-size: .87rem;
+    color: #5c355d
+}
+
+#sessionStatus {
+    display: block;
+    margin-top: 8px
+}
+
+.bins th,
+.bins td {
+    text-align: left;
+    white-space: normal
+}
+
+.field-name {
+    color: #6f5272;
+    font-size: .85rem
+}
+
+.indicator {
+    display: inline-block;
+    flex: none;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: var(--signal, #9b899a)
+}
+
+.indicator[data-signal="off"] {
+    background: transparent;
+    border: 2px solid #978799
+}
+
+.indicator[data-signal="blue"] {
+    --signal: #286ab6
+}
+
+.indicator[data-signal="green"] {
+    --signal: #16854a
+}
+
+.indicator[data-signal="yellow"] {
+    --signal: #c58d00
+}
+
+.indicator[data-signal="red"] {
+    --signal: #c63535
+}
+
+.bins tr.waiting {
+    background: #fff0ee;
+    color: #8e2623
+}
+
+.bin-alarm {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-inline-start: 8px;
+    font-size: .85rem;
+    font-weight: 650
+}
+
+.bin-alarm::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #b62622
+}
+
+@media (prefers-reduced-motion:no-preference) {
+    .bin-alarm::before {
+        animation: overflow-pulse 1.2s ease-in-out infinite
+    }
+}
+
+@keyframes overflow-pulse {
+    50% {
+        opacity: .24
+    }
+}

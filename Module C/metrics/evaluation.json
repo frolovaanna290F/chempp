@@ -1,0 +1,85 @@
+{
+  "architecture": "YOLO26n",
+  "base_sha256": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef",
+  "weights_sha256": "c2fea8a90e01ae67d4517be17da4c3ab7afcb10e73e17ad85a01403db7f4202f",
+  "seed": 2,
+  "imgsz": 224,
+  "epochs": 30,
+  "device": "cpu",
+  "ultralytics": "8.4.231",
+  "torch": "2.15.0",
+  "train_passes": [
+    2,
+    4,
+    6,
+    7
+  ],
+  "val_passes": [
+    1,
+    5
+  ],
+  "test_passes": [
+    3,
+    8
+  ],
+  "val": {
+    "mAP50": 1.0,
+    "mAP50-95": 0.9629066478076378,
+    "precision": 0.9889379326021679,
+    "recall": 0.9987608089711302,
+    "classes_present": {
+      "box1": {
+        "instances": 17,
+        "precision": 0.9778758652043359,
+        "recall": 1.0,
+        "mAP50": 1.0,
+        "mAP50-95": 0.9555162659123055
+      },
+      "box3": {
+        "instances": 17,
+        "precision": 1.0,
+        "recall": 0.9975216179422602,
+        "mAP50": 1.0,
+        "mAP50-95": 0.9702970297029703
+      }
+    },
+    "operating_point": {
+      "confidence": 0.25,
+      "positive_frames": 34,
+      "class_agnostic_mean_best_IoU_counting_misses": 0.9308882232974557,
+      "positive_frames_IoU_at_least_0.5": 34,
+      "empty_frames": 1,
+      "empty_frames_with_detections": 0
+    }
+  },
+  "test": {
+    "mAP50": 0.9984366857738405,
+    "mAP50-95": 0.9333715123119838,
+    "precision": 0.9725644910095824,
+    "recall": 0.9681268394594302,
+    "classes_present": {
+      "box1": {
+        "instances": 26,
+        "precision": 1.0,
+        "recall": 0.9918092344744159,
+        "mAP50": 1.0,
+        "mAP50-95": 0.8987388557860312
+      },
+      "box2": {
+        "instances": 18,
+        "precision": 0.9451289820191648,
+        "recall": 0.9444444444444444,
+        "mAP50": 0.996873371547681,
+        "mAP50-95": 0.9680041688379364
+      }
+    },
+    "operating_point": {
+      "confidence": 0.25,
+      "positive_frames": 44,
+      "class_agnostic_mean_best_IoU_counting_misses": 0.9437058256431059,
+      "positive_frames_IoU_at_least_0.5": 44,
+      "empty_frames": 3,
+      "empty_frames_with_detections": 0
+    }
+  }
+}
